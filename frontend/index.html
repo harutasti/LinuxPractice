@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linux練習ターミナル POC</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="lesson-panel" aria-label="課題">
+        <div class="lesson-header">
+          <p class="eyebrow">Linux Practice POC</p>
+          <h1>疑似ターミナル練習</h1>
+          <p class="intro">
+            コマンドを入力して、ブラウザ上の仮想ファイルを操作します。
+          </p>
+        </div>
+
+        <section class="progress-block" aria-live="polite">
+          <div class="progress-row">
+            <span>進捗</span>
+            <strong id="progressText">0/4</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+        </section>
+
+        <ol id="taskList" class="task-list"></ol>
+
+        <section class="command-help" aria-label="使えるコマンド">
+          <h2>使えるコマンド</h2>
+          <div class="command-grid">
+            <code>pwd</code>
+            <code>ls</code>
+            <code>cd</code>
+            <code>cat</code>
+            <code>mkdir</code>
+            <code>touch</code>
+          </div>
+        </section>
+      </aside>
+
+      <main class="terminal-panel" aria-label="疑似ターミナル">
+        <div class="terminal-toolbar">
+          <div>
+            <p class="terminal-title">student@practice</p>
+            <p id="currentPathLabel" class="terminal-path">/home/student</p>
+          </div>
+          <button id="resetButton" class="reset-button" type="button">リセット</button>
+        </div>
+
+        <div
+          id="terminalHistory"
+          class="terminal-history"
+          role="log"
+          aria-live="polite"
+          aria-label="コマンド履歴"
+        ></div>
+
+        <form id="commandForm" class="command-form" autocomplete="off">
+          <label class="sr-only" for="commandInput">コマンド入力</label>
+          <span id="promptLabel" class="prompt" aria-hidden="true">student:/home/student$</span>
+          <input
+            id="commandInput"
+            class="command-input"
+            name="command"
+            type="text"
+            spellcheck="false"
+            autofocus
+          />
+        </form>
+      </main>
+    </div>
+
+    <script src="./js/virtual-fs.js"></script>
+    <script src="./js/lessons.js"></script>
+    <script src="./js/commands.js"></script>
+    <script src="./js/terminal.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
