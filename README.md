@@ -6,6 +6,14 @@
 
 `frontend/index.html` をブラウザで開きます。ビルド、依存関係のインストール、バックエンド起動は不要です。
 
+Dockerを使う場合:
+
+```sh
+docker compose up --build
+```
+
+起動後、`http://localhost:8080` を開きます。
+
 ## Current Scope
 
 - 静的HTML/CSS/JavaScriptのみ
